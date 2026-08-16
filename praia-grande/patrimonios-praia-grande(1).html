@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrimônios de Praia Grande — memória da orla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,680;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:      #EDE4CE;
+    --sand-deep: #E1D3AE;
+    --ink:       #1C2A28;
+    --tide:      #0E3B3C;
+    --tide-deep: #082726;
+    --stone:     #6E6555;
+    --rust:      #AE4B27;
+    --rust-deep: #8B3A1E;
+    --gold:      #C79A2E;
+    --foam:      #F6F1E2;
+    --line:      rgba(28,42,40,0.14);
+    --maxw: 1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:680;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--rust);
+    display:inline-block;
+  }
+
+  a{color:inherit;}
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,228,206,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:14px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:680; font-size:18px;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand span{
+    font-family:'IBM Plex Mono', monospace; font-weight:400; font-size:11px;
+    color:var(--stone); letter-spacing:0.06em;
+  }
+  .navlinks{ display:flex; gap:26px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.08em; text-decoration:none; color:var(--ink); opacity:0.72;
+    padding:6px 0; border-bottom:1px solid transparent; transition:opacity .2s, border-color .2s;
+  }
+  .navlinks a:hover{ opacity:1; border-color:var(--rust); }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background: radial-gradient(120% 140% at 15% -10%, #124d4c 0%, var(--tide) 46%, var(--tide-deep) 100%);
+    color:var(--foam);
+    overflow:hidden;
+    padding:120px 0 0;
+  }
+  .hero-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 32px 150px;
+    position:relative; z-index:2;
+  }
+  .hero .eyebrow{ color:#E6C25C; }
+  .hero .eyebrow::before{ background:#E6C25C; }
+  .hero h1{
+    font-size:clamp(40px, 6.6vw, 84px);
+    color:var(--foam);
+    margin-top:22px;
+    max-width:15ch;
+    line-height:0.98;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:#E6C25C;
+    font-weight:500;
+  }
+  .hero p.lede{
+    max-width:46ch;
+    font-size:19px;
+    color:rgba(246,241,226,0.82);
+    margin-top:26px;
+  }
+  .hero .founding{
+    margin-top:56px;
+    display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .founding .stat{ font-family:'IBM Plex Mono', monospace; }
+  .founding .stat b{
+    display:block; font-family:'Fraunces', serif; font-size:34px; font-weight:560;
+    color:#E6C25C;
+  }
+  .founding .stat small{ font-size:11px; letter-spacing:0.06em; text-transform:uppercase; opacity:0.7; }
+
+  .tideline-svg{
+    position:absolute; left:0; right:0; bottom:-2px; width:100%; height:auto; z-index:1;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{
+    padding:96px 0 40px;
+  }
+  .intro-grid{
+    display:grid; grid-template-columns:0.9fr 1.4fr; gap:64px;
+  }
+  .intro-grid h2{
+    font-size:clamp(28px, 3.4vw, 40px); line-height:1.06;
+  }
+  .intro-grid .copy p{ margin:0 0 18px; color:#3A433F; }
+  .intro-grid .copy p:first-child{
+    font-size:19px; color:var(--ink);
+  }
+  @media (max-width:820px){ .intro-grid{ grid-template-columns:1fr; gap:28px; } }
+
+  /* ---------- TIMELINE (signature element) ---------- */
+  .timeline-section{
+    background: linear-gradient(180deg, var(--tide-deep) 0%, var(--tide) 100%);
+    color:var(--foam);
+    padding:110px 0 130px;
+    position:relative;
+  }
+  .timeline-section .eyebrow{ color:#E6C25C; }
+  .timeline-section .eyebrow::before{ background:#E6C25C; }
+  .timeline-head{ max-width:640px; margin-bottom:80px; }
+  .timeline-head h2{ color:var(--foam); font-size:clamp(28px,3.4vw,40px); margin-top:18px; }
+  .timeline-head p{ color:rgba(246,241,226,0.72); margin-top:16px; max-width:52ch; }
+
+  .tide-track{
+    position:relative;
+    padding-left:52px;
+  }
+  .tide-track svg.spine{
+    position:absolute; left:0; top:0; height:100%; width:52px;
+  }
+  .tide-item{
+    position:relative;
+    padding:0 0 74px 40px;
+    opacity:0; transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .tide-item.in-view{ opacity:1; transform:translateY(0); }
+  .tide-item:last-child{ padding-bottom:0; }
+  .tide-item .marker{
+    position:absolute; left:-52px; top:2px;
+    width:44px; height:44px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tide-item .year{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.06em;
+    color:#E6C25C; margin-bottom:6px; display:block;
+  }
+  .tide-item h3{ color:var(--foam); font-size:21px; font-weight:560; margin-bottom:8px; }
+  .tide-item p{ color:rgba(246,241,226,0.76); max-width:56ch; margin:0; font-size:15.5px; }
+
+  /* ---------- PATRIMONIOS (feature rows) ---------- */
+  .patrimonios{ padding:110px 0; }
+  .patrimonios-head{ max-width:640px; margin-bottom:70px; }
+  .patrimonios-head h2{ font-size:clamp(28px,3.4vw,40px); margin-top:18px; }
+  .patrimonios-head p{ color:#3A433F; margin-top:16px; max-width:56ch; }
+
+  .p-row{
+    display:grid; grid-template-columns:340px 1fr;
+    gap:56px;
+    padding:56px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .p-row:last-child{ border-bottom:1px solid var(--line); }
+  .p-row .icon-frame{
+    aspect-ratio:4/3;
+    background:var(--foam);
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .p-row .icon-frame img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:saturate(1.02);
+  }
+  .p-row .icon-frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(14,59,60,0) 55%, rgba(8,39,38,0.72) 100%);
+    pointer-events:none;
+  }
+  .p-row .icon-frame::after{
+    content: attr(data-tag);
+    position:absolute; bottom:12px; left:14px; z-index:2;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--foam);
+  }
+
+  .p-row .content .num{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--rust); letter-spacing:0.08em;
+  }
+  .p-row .content h3{ font-size:clamp(22px,2.4vw,30px); margin-top:10px; margin-bottom:16px; }
+  .p-row .content p{ color:#3A433F; margin:0 0 14px; max-width:66ch; }
+  .p-row .content p:last-child{ margin-bottom:0; }
+  .p-row .content .tag-line{
+    margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .p-row .content .tag-line span{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.05em;
+    text-transform:uppercase; color:var(--stone);
+    border:1px solid var(--line); border-radius:999px; padding:5px 12px;
+  }
+
+  @media (max-width:760px){
+    .p-row{ grid-template-columns:1fr; gap:22px; }
+    .p-row .icon-frame{ max-width:220px; }
+  }
+
+  .p-row, .intro-grid, .quote-section{
+    opacity:0; transform:translateY(16px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .p-row.in-view, .intro-grid.in-view, .quote-section.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- QUOTE / WHY PRESERVE ---------- */
+  .quote-section{
+    background:var(--rust);
+    color:var(--foam);
+    padding:110px 0;
+    position:relative;
+  }
+  .quote-section .wrap{ max-width:900px; }
+  .quote-section .eyebrow{ color:rgba(246,241,226,0.85); }
+  .quote-section .eyebrow::before{ background:rgba(246,241,226,0.85); }
+  .quote-section blockquote{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:clamp(26px, 3.6vw, 42px); line-height:1.24;
+    margin:26px 0 0; max-width:19ch;
+  }
+  .quote-section .why-grid{
+    margin-top:56px; display:grid; grid-template-columns:repeat(3,1fr); gap:36px;
+  }
+  .quote-section .why-grid div{
+    border-top:1px solid rgba(246,241,226,0.35); padding-top:16px;
+  }
+  .quote-section .why-grid h4{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em;
+    text-transform:uppercase; margin:0 0 8px; opacity:0.85;
+  }
+  .quote-section .why-grid p{ margin:0; font-size:14.5px; color:rgba(246,241,226,0.88); }
+  @media (max-width:760px){ .quote-section .why-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- CONCLUSAO / FOOTER ---------- */
+  .conclusion{ padding:110px 0 80px; }
+  .conclusion-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;
+  }
+  .conclusion h2{ font-size:clamp(28px,3.6vw,44px); line-height:1.06; }
+  .conclusion .copy p{ color:#3A433F; margin:0 0 16px; }
+  .conclusion .list-marks{ list-style:none; margin:26px 0 0; padding:0; display:grid; gap:10px; }
+  .conclusion .list-marks li{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--stone);
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .conclusion .list-marks li::before{ content:"—"; color:var(--rust); }
+  @media (max-width:820px){ .conclusion-grid{ grid-template-columns:1fr; gap:24px; } }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0 46px;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+  }
+  footer .sources{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--stone); line-height:1.8; max-width:60ch;}
+  footer .sources b{ color:var(--ink); display:block; margin-bottom:4px; font-weight:500;}
+  footer .fbrand{ font-family:'Fraunces', serif; font-weight:560; font-size:16px; color:var(--ink); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">Praia Grande <span>/ patrimônios</span></div>
+    <ul class="navlinks">
+      <li><a href="#historia">História</a></li>
+      <li><a href="#linha-do-tempo">Linha do tempo</a></li>
+      <li><a href="#patrimonios">Patrimônios</a></li>
+      <li><a href="#preservar">Por que preservar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="hero-inner">
+    <p class="eyebrow">Litoral paulista · desde o século XVI</p>
+    <h1>A memória <em>que a maré</em><br>não leva</h1>
+    <p class="lede">Muito antes de virar destino de verão, Praia Grande foi caiçara, foi fortaleza, foi promessa de família portuguesa e foi, enfim, uma cidade — emancipada em 19 de janeiro de 1967. Isto é um percurso pelo que restou.</p>
+    <div class="founding">
+      <div class="stat"><b>1967</b><small>Emancipação de São Vicente</small></div>
+      <div class="stat"><b>1902</b><small>Início da Fortaleza de Itaipu</small></div>
+      <div class="stat"><b>8+</b><small>Patrimônios reconhecidos por lei</small></div>
+    </div>
+  </div>
+  <svg class="tideline-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,64 C180,110 320,20 500,58 C680,96 800,24 980,54 C1160,84 1280,26 1440,60 L1440,120 L0,120 Z" fill="#EDE4CE"/>
+    <path d="M0,58 C180,104 320,14 500,52 C680,90 800,18 980,48 C1160,78 1280,20 1440,54" fill="none" stroke="#E6C25C" stroke-width="1.5" opacity="0.6"/>
+  </svg>
+</header>
+
+<main>
+
+  <section class="intro" id="historia">
+    <div class="wrap">
+      <div class="intro-grid reveal">
+        <div>
+          <p class="eyebrow">A formação da cidade</p>
+          <h2>De passagem caiçara a município da Baixada Santista</h2>
+        </div>
+        <div class="copy">
+          <p>A história de Praia Grande está ligada à ocupação da região de São Vicente desde o século XVI — território de comunidades caiçaras e passagem para outros pontos do litoral, muito antes de existir como cidade.</p>
+          <p>O salto para o desenvolvimento urbano veio no início do século XX: a Fortaleza de Itaipu, erguida a partir de 1902 para defender a barra do porto de Santos, e a Ponte Pênsil, de 1914, que ligou a região a São Vicente. Depois de décadas de movimento pela autonomia, Praia Grande se emancipou em 19 de janeiro de 1967.</p>
+          <p>Hoje, seus patrimônios — construções, monumentos, praças e tradições — são o que resta visível dessa formação, e contam uma cidade bem mais antiga do que sua fama de destino de verão sugere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline-section" id="linha-do-tempo">
+    <div class="wrap">
+      <div class="timeline-head">
+        <p class="eyebrow">Uma linha do tempo, como uma linha de maré</p>
+        <h2>Do sambaqui à lei municipal</h2>
+        <p>Cada marca abaixo é um ponto em que a cidade decidiu guardar alguma coisa — uma construção, uma imagem, uma festa — em vez de deixar que o tempo levasse.</p>
+      </div>
+
+      <div class="tide-track">
+        <svg class="spine" viewBox="0 0 52 1500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M26,0 C10,120 42,220 26,340 C10,460 42,560 26,680 C10,800 42,900 26,1020 C10,1140 42,1240 26,1360 C14,1420 34,1460 26,1500"
+                fill="none" stroke="rgba(230,194,92,0.55)" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"/>
+        </svg>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><circle cx="20" cy="20" r="6" fill="none" stroke="#E6C25C" stroke-width="1.5"/><circle cx="20" cy="20" r="2" fill="#E6C25C"/></svg>
+          </span>
+          <span class="year">Séc. XVI</span>
+          <h3>Ocupação caiçara</h3>
+          <p>A região ligada a São Vicente é habitada por comunidades caiçaras e usada como passagem para outros pontos do litoral paulista.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M12 26 Q14 14 20 14 Q26 14 28 26" fill="none" stroke="#E6C25C" stroke-width="1.5"/><line x1="10" y1="26" x2="30" y2="26" stroke="#E6C25C" stroke-width="1.5"/></svg>
+          </span>
+          <span class="year">Pré-colonial</span>
+          <h3>Sambaquis no litoral</h3>
+          <p>Estruturas formadas por conchas e outros materiais acumulados por antigos habitantes do litoral registram uma ocupação anterior à colonização europeia.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M20 10 L20 30 M14 30 L26 30 M15 18 L25 18 M20 10 L14 15 M20 10 L26 15" stroke="#E6C25C" stroke-width="1.5" fill="none"/></svg>
+          </span>
+          <span class="year">1894</span>
+          <h3>Capela Nossa Senhora da Guia</h3>
+          <p>Erguida no Portinho pela família portuguesa Soares, em cumprimento a uma promessa — um dos patrimônios sacros mais antigos da cidade.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M8 26 L14 14 L20 26 L26 14 L32 26" fill="none" stroke="#E6C25C" stroke-width="1.5"/></svg>
+          </span>
+          <span class="year">1902 – 1914</span>
+          <h3>Fortaleza de Itaipu</h3>
+          <p>Construção iniciada por ordem do presidente Campos Sales para defender a entrada da Baía de Santos. As obras se estenderam por mais de uma década.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M6 24 Q20 10 34 24" fill="none" stroke="#E6C25C" stroke-width="1.5"/><line x1="6" y1="24" x2="6" y2="30" stroke="#E6C25C" stroke-width="1.5"/><line x1="34" y1="24" x2="34" y2="30" stroke="#E6C25C" stroke-width="1.5"/><line x1="20" y1="10" x2="20" y2="24" stroke="#E6C25C" stroke-width="1.5"/></svg>
+          </span>
+          <span class="year">1914</span>
+          <h3>Ponte Pênsil</h3>
+          <p>Liga a região a São Vicente, reduzindo o isolamento e permitindo a passagem de pessoas, carroças e veículos — impulso decisivo para a ocupação do território.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M20 8 L23 17 L32 17 L25 23 L28 32 L20 26 L12 32 L15 23 L8 17 L17 17 Z" fill="none" stroke="#E6C25C" stroke-width="1.3"/></svg>
+          </span>
+          <span class="year">19 jan. 1967</span>
+          <h3>Emancipação política</h3>
+          <p>Depois de sucessivos movimentos pela autonomia, Praia Grande se separa de São Vicente e passa a existir como município independente.</p>
+        </div>
+
+        <div class="tide-item">
+          <span class="marker">
+            <svg viewBox="0 0 40 40" width="30" height="30"><path d="M20 8 C26 14 26 22 20 32 C14 22 14 14 20 8 Z" fill="none" stroke="#E6C25C" stroke-width="1.5"/></svg>
+          </span>
+          <span class="year">2021</span>
+          <h3>Leis Municipais 2.065 e 2.066</h3>
+          <p>O município reconhece oficialmente o Monumento de Iemanjá, a Estátua de Netuno, a Praça da Paz e a Praça da Bíblia como patrimônio material, e a Festa de Iemanjá como patrimônio imaterial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="patrimonios" id="patrimonios">
+    <div class="wrap">
+      <div class="patrimonios-head">
+        <p class="eyebrow">Oito lugares, uma cidade</p>
+        <h2>O que ficou de pé — e o que ficou na memória</h2>
+        <p>Patrimônio nem sempre é uma construção antiga. Em Praia Grande, ele também é uma praça, uma festa e um conjunto de conchas debaixo da areia.</p>
+      </div>
+
+      <!-- 01 Fortaleza -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Canto do Forte">
+          <img src="fortaleza.jpeg"Y alt="Foto da Fortaleza de Itaipu" loading="lazy">
+        </div>
+        <div class="content">
+          <span class="num">01 — Patrimônio histórico-militar</span>
+          <h3>Fortaleza de Itaipu</h3>
+          <p>Erguida a partir de 1902 por ordem do presidente Campos Sales, a Fortaleza de Itaipu tinha a missão de defender a entrada do Porto de Santos e controlar a Barra de São Vicente. Sua posição estratégica, no alto do Morro de Itaipu, permitia vigiar toda a baía.</p>
+          <p>O complexo é formado por três fortes distintos e sua construção se estendeu por mais de uma década, ajudando a atrair população e infraestrutura para a região que se tornaria Praia Grande. Até hoje a área abriga uma unidade militar em atividade, dentro de uma das últimas reservas de Mata Atlântica preservadas do litoral.</p>
+          <div class="tag-line"><span>1902</span><span>Defesa da Baía de Santos</span><span>Mata Atlântica</span></div>
+        </div>
+      </article>
+
+      <!-- 02 Ponte Pensil -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Portinho">
+          <img src="ponte.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">02 — Patrimônio de engenharia</span>
+          <h3>Ponte Pênsil</h3>
+          <p>Construída em 1914, a Ponte Pênsil passou a ligar a região a São Vicente, permitindo a passagem de pessoas, carroças e, mais tarde, veículos entre as duas margens.</p>
+          <p>A obra foi decisiva para diminuir o isolamento do território e impulsionar sua ocupação — um elo direto entre a área hoje conhecida como Portinho e o crescimento que, décadas depois, resultaria no município de Praia Grande.</p>
+          <div class="tag-line"><span>1914</span><span>Ligação com São Vicente</span></div>
+        </div>
+      </article>
+
+      <!-- 03 Capela -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Área do Portinho">
+          <img src="igreja.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">03 — Patrimônio religioso</span>
+          <h3>Capela Nossa Senhora da Guia</h3>
+          <p>Um dos patrimônios históricos mais antigos de Praia Grande, a capela foi erguida pela família portuguesa Soares e inaugurada em 1894, em cumprimento a uma promessa feita pela recuperação de uma filha gravemente doente.</p>
+          <p>A imagem da santa teria vindo da região portuguesa de Trás-os-Montes. Simples na arquitetura, a capela guarda parte da memória religiosa da região do Portinho até os dias de hoje.</p>
+          <div class="tag-line"><span>1894</span><span>Família Soares</span><span>Portinho</span></div>
+        </div>
+      </article>
+
+      <!-- 04 Iemanja -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Nova Mirim">
+          <img src="iemanja.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">04 — Patrimônio cultural, Lei nº 2.066/2021</span>
+          <h3>Monumento de Iemanjá</h3>
+          <p>Localizado na região da Nova Mirim, o monumento é um dos principais símbolos culturais e religiosos de Praia Grande. Em 2021, foi oficialmente declarado patrimônio cultural do município pela Lei Municipal nº 2.066.</p>
+          <p>Sua presença está diretamente ligada à tradicional Festa de Iemanjá, celebrada todos os anos na cidade, e faz do local um ponto de devoção e de identidade litorânea.</p>
+          <div class="tag-line"><span>2021</span><span>Lei 2.066</span><span>Devoção ao mar</span></div>
+        </div>
+      </article>
+
+      <!-- 05 Netuno -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Cidade Ocian">
+          <img src="netuno.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">05 — Patrimônio cultural, Lei nº 2.066/2021</span>
+          <h3>Estátua de Netuno</h3>
+          <p>Instalada na orla da Cidade Ocian, a estátua representa Netuno, divindade romana associada ao mar — uma escolha que dialoga diretamente com a identidade litorânea de Praia Grande.</p>
+          <p>Assim como o Monumento de Iemanjá, foi declarada patrimônio cultural municipal em 2021, pela mesma Lei nº 2.066, reforçando o papel do oceano na história e na cultura da cidade.</p>
+          <div class="tag-line"><span>2021</span><span>Lei 2.066</span><span>Mitologia e orla</span></div>
+        </div>
+      </article>
+
+      <!-- 06 Pracas -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Boqueirão · Maracanã">
+          <img src="praca.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">06 — Patrimônio cultural, Lei nº 2.066/2021</span>
+          <h3>Praça da Paz e Praça da Bíblia</h3>
+          <p>A Praça da Paz, no Boqueirão, e a Praça da Bíblia, no Maracanã, integram a mesma leva de reconhecimentos de 2021, ao lado do Monumento de Iemanjá e da Estátua de Netuno.</p>
+          <p>As duas mostram que patrimônio cultural não precisa ser uma construção antiga: praças e espaços de convivência também carregam parte da identidade de uma cidade.</p>
+          <div class="tag-line"><span>2021</span><span>Lei 2.066</span><span>Espaço público</span></div>
+        </div>
+      </article>
+
+      <!-- 07 Festa -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Anual · orla">
+          <img src="praca.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">07 — Patrimônio imaterial, Lei nº 2.065/2021</span>
+          <h3>Festa de Iemanjá</h3>
+          <p>Nem todo patrimônio cultural é um objeto ou uma construção. A Festa de Iemanjá, reconhecida em 2021 pela Lei Municipal nº 2.065 como patrimônio cultural de natureza imaterial, é a prova disso.</p>
+          <p>Realizada anualmente, reúne fiéis e participantes em uma manifestação religiosa e cultural que liga a cidade ao mar — e que se mantém viva justamente por ser repetida, ano após ano, pela própria comunidade.</p>
+          <div class="tag-line"><span>2021</span><span>Lei 2.065</span><span>Tradição viva</span></div>
+        </div>
+      </article>
+
+      <!-- 08 Sambaquis -->
+      <article class="p-row">
+        <div class="icon-frame" data-tag="Vestígio pré-colonial">
+          <img src="sambaqui.jpeg" alt="">
+        </div>
+        <div class="content">
+          <span class="num">08 — Patrimônio arqueológico</span>
+          <h3>Sambaquis</h3>
+          <p>A história de Praia Grande é bem mais antiga do que suas construções. Muito antes da colonização europeia, populações indígenas ocupavam a região e deixaram registros conhecidos como sambaquis.</p>
+          <p>Formados principalmente pelo acúmulo de conchas e outros materiais, esses montes contam como viviam os primeiros habitantes do litoral — e sua preservação é essencial para estudar um passado que antecede toda a história recente da cidade.</p>
+          <p>Infelizmente, não existem mais. As conchas dos antigos montes foram trituradas e queimadas em fornos para fabricar argamassa usada em casarões, muros e igrejas coloniais.</p>
+          <div class="tag-line"><span>Pré-colonial</span><span>Litoral</span><span>Populações indígenas</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="quote-section" id="preservar">
+    <div class="wrap">
+      <p class="eyebrow">Por que preservar</p>
+      <blockquote>Preservar é a forma que uma cidade tem de continuar se lembrando de si mesma.</blockquote>
+
+      <div class="why-grid">
+        <div>
+          <h4>Memória coletiva</h4>
+          <p>Preservar uma construção, um monumento, uma tradição ou um vestígio arqueológico é proteger parte da memória de toda a população, não só de quem viveu aquele momento.</p>
+        </div>
+        <div>
+          <h4>Identidade</h4>
+          <p>Os patrimônios ajudam novas gerações a entender como a cidade chegou à sua forma atual — muito além da imagem de destino de praia e verão.</p>
+        </div>
+        <div>
+          <h4>Turismo e cultura</h4>
+          <p>Além do valor histórico, esses lugares e tradições sustentam parte da identidade cultural e do turismo de Praia Grande hoje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="conclusion">
+    <div class="wrap">
+      <div class="conclusion-grid">
+        <div>
+          <h2>Praia Grande é mais antiga do que sua orla sugere.</h2>
+        </div>
+        <div class="copy">
+          <p>Praia Grande é conhecida sobretudo pelas suas praias e pelo turismo, mas sua história é bem mais antiga e diversa do que isso.</p>
+          <p>A Fortaleza de Itaipu, a Ponte Pênsil, a Capela Nossa Senhora da Guia, os monumentos, as praças, a Festa de Iemanjá e os vestígios arqueológicos pertencem a diferentes períodos da história local — do litoral caiçara à cidade emancipada em 1967.</p>
+          <ul class="list-marks">
+            <li>Conhecer esses patrimônios é conhecer a própria cidade</li>
+            <li>Preservá-los é uma forma de manter essa história viva</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Patrimônios de Praia Grande</div>
+    <div class="sources">
+      <b>Fontes consultadas</b>
+      Prefeitura de Praia Grande · Leis Municipais nº 2.065/2021 e nº 2.066/2021 · Memorial da Resistência · reportagens sobre a Fortaleza de Itaipu, a Ponte Pênsil e a Capela Nossa Senhora da Guia.
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.tide-item, .p-row, .intro-grid, .quote-section');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
